@@ -152,6 +152,15 @@ const LETTERS = ["A","B","C","D"];
 let STATION="", PER_ROUND = 3;
 
 /* ===== 狀態 ===== */
+/* 題庫快取：第一次讀到就存在手機上，之後先用快取立刻顯示，再在背景更新（工作簿改題目一樣會生效） */
+const FALLBACK = {
+  video:  {name:"關卡三・成果影片問答", intro:"請先看完現場播放的成果影片，再開始答題。"},
+  exhibit:{name:"關卡四・成果展板問答", intro:"請先看完成果展板，再開始答題。"}
+};
+let ready = false, screen = "";
+function cachedBank(s){try{return JSON.parse(localStorage.getItem("bank-"+s))}catch(e){return null}}
+function fetchBank(s){return getBank(s).then(d=>{if(d&&!d.error){try{localStorage.setItem("bank-"+s,JSON.stringify(d))}catch(e){}}return d})}
+function bankOk(b){return !!(b&&b.qs&&b.qs.length>=(b.perRound||3))}
 let key = null, bank = null, round = [], idx = 0, answers = [], picked = null, clockTimer = null;
 
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -166,21 +175,23 @@ const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 const brand = `<div class="brand"><b>天鎮堂 33 週年</b>・光影回家</div>`;
 const homeLink = `<button class="home" onclick="goto('')">回到我的闖關</button>`;
 
-function render(html){clearInterval(clockTimer);$app.innerHTML=brand+html;window.scrollTo(0,0)}
+function render(html){clearInterval(clockTimer);screen="";$app.innerHTML=brand+html;window.scrollTo(0,0)}
 
 /* ===== 我的闖關（兩關的進度與入口） ===== */
 function showHub(){
-  render(`<h1>我的闖關</h1><div class="card"><p class="lead">讀取中，請稍候…</p></div>`);
-  Promise.all(STATIONS.map(s=>getBank(s).catch(()=>null))).then(banks=>{
-    const rows=STATIONS.map((s,i)=>{
-      const name=banks[i]&&banks[i].name||"闖關問答";
+  const paint=()=>{
+    const rows=STATIONS.map(s=>{
+      const c=cachedBank(s), name=c&&c.name||FALLBACK[s].name;
       const pass=load("pass-"+s), stamp=load("stamp-"+s);
       const chip= stamp?`<span class="chip done">已蓋章</span>`: pass?`<span class="chip ok">已過關，待蓋章</span>`:`<span class="chip">還沒過關</span>`;
       const btn = pass?`<button class="btn${stamp?" ghost":""}" onclick="goto('${s}')">${stamp?"看過關畫面":"出示過關畫面"}</button>`
                       :`<button class="btn" onclick="goto('${s}')">去答題</button>`;
       return `<div class="card hub"><div class="hubhead"><span class="hubname">${esc(name)}</span>${chip}</div>${btn}</div>`}).join("");
     render(`<h1>我的闖關</h1>${rows}<p class="note">過關後把畫面給關主看，關主確認後就會蓋章。</p>`);
-  });
+    screen="hub"};
+  paint();
+  /* 背景預先讀好兩關題目，點進去就不用等；關卡名有改就重畫 */
+  Promise.all(STATIONS.map(s=>fetchBank(s).catch(()=>null))).then(()=>{if(screen==="hub")paint()});
 }
 
 /* ===== 關卡畫面 ===== */
@@ -196,8 +207,9 @@ function showIntro(){
       <li><span class="n">2</span><span>${PER_ROUND} 題全部答對就過關。</span></li>
       <li><span class="n">3</span><span>把過關畫面給關主看，就能蓋章。</span></li>
     </ol>
-    <button class="btn" onclick="startNew()">開始答題</button>
+    <button class="btn" onclick="startNew()"${ready?"":" disabled"}>${ready?"開始答題":"題目準備中…"}</button>
   </div>${homeLink}`);
+  screen="intro";
 }
 function startNew(){round=drawRound();startRound()}
 function startRound(){idx=0;answers=[];sfx.next();showQuestion()}
@@ -310,13 +322,17 @@ function boot(){
   if(!STATION) return showHub();
   if(STATIONS.indexOf(STATION)<0) return showMsg("這個 QR Code 沒有對應的關卡，請洽工作人員。");
   key=STATION;
-  render(`<h1>闖關問答</h1><div class="card"><p class="lead">題目載入中，請稍候…</p></div>`);
-  getBank(STATION).then(data=>{
-      if(!data||data.error) return showMsg("這個 QR Code 沒有對應的關卡，請洽工作人員。");
-      bank=data;PER_ROUND=data.perRound||3;
-      if(!bank.qs || bank.qs.length<PER_ROUND) return showMsg("題目還沒準備好，請洽工作人員。");
-      showIntro();})
-    .catch(()=>showMsg("網路不穩，請重新整理頁面再試一次。"));
+  /* 先用快取（或預設文字）立刻顯示說明頁，題目在背景讀；讀好前按鈕顯示「題目準備中…」 */
+  const c=cachedBank(STATION);
+  bank=c||Object.assign({qs:null,perRound:3},FALLBACK[STATION]);PER_ROUND=bank.perRound||3;ready=bankOk(c);
+  showIntro();
+  fetchBank(STATION).then(data=>{
+      if(!data||data.error){if(!ready)showMsg("這個 QR Code 沒有對應的關卡，請洽工作人員。");return}
+      if(!bankOk(data)){if(!ready)showMsg("題目還沒準備好，請洽工作人員。");return}
+      bank=data;PER_ROUND=data.perRound||3;ready=true;
+      if(screen==="intro")showIntro();})
+    .catch(()=>{if(!ready)showMsg("網路不穩，請重新整理頁面再試一次。")});
+  STATIONS.filter(s=>s!==STATION).forEach(s=>fetchBank(s).catch(()=>{}));
 }
 
 /* ===== 音效（手機要先點一下才會出聲；iPhone 靜音模式下聽不到） ===== */
