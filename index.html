@@ -125,7 +125,7 @@ button:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
   background:rgba(255,255,255,.06);border:2px dashed var(--edge);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
 .hold small{display:block;font-size:15px;font-weight:500;color:var(--muted)}
 .hold::before{content:"";position:absolute;inset:0;width:0;background:rgba(255,227,161,.3);z-index:-1;transition:width 0s}
-.hold.holding::before{width:100%;transition:width 2s linear}
+.hold.holding::before{width:100%;transition:width 1s linear}
 .hold{z-index:0}
 .stamped{font-size:20px;font-weight:700;color:var(--glow);border:1.5px solid var(--line);border-radius:999px;padding:8px 20px;box-shadow:0 0 16px rgba(255,214,130,.3)}
 .is-stamped{animation:none;border-color:var(--edge)}
@@ -252,7 +252,7 @@ function showPass(iso,fresh){
   const stamp=load("stamp-"+key);
   const action= stamp
     ? `<div class="stamped">${hhmm(stamp)} 已蓋章</div>`
-    : `<button class="hold" id="hold">關主確認蓋章<small>（請關主長按 2 秒）</small></button>`;
+    : `<button class="hold" id="hold">關主確認蓋章<small>（請關主長按 1 秒）</small></button>`;
   render(`<div class="card pass${stamp?" is-stamped":""}">
     <div class="station">${esc(bank.name)}</div>
     ${sealSVG(!!stamp)}
@@ -269,7 +269,7 @@ function showPass(iso,fresh){
   const h=document.getElementById("hold");
   if(h){let timer=null;
     const start=e=>{e.preventDefault();h.classList.add("holding");timer=setTimeout(()=>{
-      store("stamp-"+key,new Date().toISOString());sfx.stamp();fx.small();showPass(iso)},2000)};
+      store("stamp-"+key,new Date().toISOString());sfx.stamp();fx.small();showPass(iso)},1000)};
     const stop=()=>{h.classList.remove("holding");clearTimeout(timer)};
     h.addEventListener("pointerdown",start);["pointerup","pointerleave","pointercancel"].forEach(ev=>h.addEventListener(ev,stop));
     h.addEventListener("contextmenu",e=>e.preventDefault());}
