@@ -17,6 +17,11 @@
   --muted:#C9C3B3;
   --pane:rgba(255,248,230,.07);
   --edge:rgba(255,236,196,.24);
+  --line:rgba(255,227,161,.85);      /* 簡報號碼圈的金色細線 */
+  --halo:rgba(255,214,130,.45);      /* 簡報的柔光 */
+  --fill:rgba(255,227,161,.12);      /* 選取、標籤的淡金底 */
+  --btnbg:radial-gradient(120% 110% at 50% 0%,#FFF8E2 0%,#FFE08A 45%,#F2C200 85%,#DDA600 100%); /* 主要按鈕＝簡報亮燈格的黃 */
+  --ink:#2A1E00;
   --ok:#7FD49B;
   --no:#FF9C8C;
   --serif:"Noto Serif TC","Songti TC","PMingLiU",serif;
@@ -30,31 +35,40 @@ body{margin:0;background:var(--night);color:var(--text);font-family:var(--sans);
   background:radial-gradient(120% 70% at 50% 110%,#2a3d6e 0%,var(--night2) 40%,var(--night) 80%)}
 #stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 main{position:relative;z-index:1;max-width:560px;margin:0 auto;box-sizing:border-box;min-height:100vh;
-  padding-block:28px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:60px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
   display:flex;flex-direction:column;gap:22px}
 .brand{text-align:center;font-size:16px;letter-spacing:.2em;color:var(--glow);opacity:.85}
 .brand b{font-family:var(--serif);font-weight:700}
 h1,h2{font-family:var(--serif);font-weight:900;margin:0;text-wrap:balance;text-align:center;color:var(--cream)}
 h1{font-size:38px;line-height:1.3;text-shadow:0 0 24px rgba(255,227,161,.45)}
 h2{font-size:28px;line-height:1.45}
-.card{background:var(--pane);border:1px solid var(--edge);border-radius:20px;padding:24px 20px;display:flex;flex-direction:column;gap:18px;
-  backdrop-filter:blur(2px)}
+.card{background:var(--pane);border:1px solid var(--edge);border-radius:20px;padding:24px 20px;display:flex;flex-direction:column;gap:18px}
 .lead{font-size:22px;text-align:center;margin:0}
+/* 說明頁不用卡片，只留文字，和答題卡片區隔 */
+.card.intro{background:none;border:0;padding:4px 4px 0;box-shadow:none}
+.intro .lead{text-align:center;color:var(--cream)}
+.intro .btn{margin-top:8px}
+/* 步驟：圈在左、字在右，三點成一塊置中，每點一行 */
+.intro .steps{width:fit-content;max-width:100%;margin:0 auto;gap:14px}
+.intro .steps li{align-items:center;gap:12px}
+.intro .steps .n{width:32px;height:32px;font-size:17px;margin:0}
+.intro .steps li span:last-child{font-size:20px}
+h1 .part{display:inline-block}
 .note{font-size:18px;color:var(--muted);text-align:center;margin:0}
 .steps{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px}
 .steps li{display:flex;gap:14px;align-items:flex-start}
 .steps .n{flex:none;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--glow);color:var(--glow);
   font-family:var(--serif);font-weight:700;display:grid;place-items:center;font-size:19px;margin-top:2px}
 button{font:inherit;cursor:pointer;border:0}
-button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+button:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
 .btn{min-height:68px;border-radius:16px;font-size:24px;font-weight:700;padding:12px 20px;width:100%;
-  background:linear-gradient(180deg,#FFE9A8,#F2C200);color:#2A1E00;box-shadow:0 0 28px rgba(242,194,0,.35)}
+  background:var(--btnbg);color:var(--ink);box-shadow:0 0 24px rgba(255,214,130,.3)}
 .btn:disabled{background:#3a4566;color:#8e95a8;box-shadow:none;cursor:not-allowed}
 .btn.ghost{background:transparent;color:var(--cream);border:2px solid var(--edge);box-shadow:none}
 .btn small{display:block;font-size:17px;font-weight:500;opacity:.85;line-height:1.3}
 .progress{display:flex;justify-content:center;gap:12px}
 .dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--glow);opacity:.5}
-.dot.on{background:var(--gold);border-color:var(--gold);opacity:1;box-shadow:0 0 12px var(--gold)}
+.dot.on{background:var(--glow);border-color:var(--glow);opacity:1;box-shadow:0 0 12px var(--halo)}
 .qnum{text-align:center;color:var(--glow);font-size:19px;letter-spacing:.1em}
 .qtext{font-size:27px;font-weight:700;line-height:1.5;color:var(--cream);margin:0}
 .opts{display:flex;flex-direction:column;gap:14px}
@@ -62,7 +76,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
   background:rgba(255,255,255,.06);border:2px solid var(--edge);color:var(--text);font-size:23px;line-height:1.4}
 .opt .ltr{flex:none;width:44px;height:44px;border-radius:10px;background:var(--red);color:#fff;font-family:var(--serif);
   font-weight:900;display:grid;place-items:center;font-size:24px;transform:rotate(-4deg)}
-.opt[aria-pressed="true"]{background:rgba(242,194,0,.18);border-color:var(--gold);box-shadow:0 0 20px rgba(242,194,0,.3)}
+.opt[aria-pressed="true"]{background:var(--fill);border-color:var(--line);box-shadow:0 0 20px rgba(255,214,130,.3)}
 .result-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
 .result-list li{display:flex;gap:12px;align-items:flex-start;font-size:20px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.05)}
 .mark{flex:none;font-weight:900;font-size:22px;width:30px;text-align:center}
@@ -71,34 +85,71 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .score span{font-size:26px;color:var(--muted)}
 .choices{display:flex;flex-direction:column;gap:14px}
 /* 過關畫面 */
-.pass{text-align:center;align-items:center;gap:14px;border-color:rgba(242,194,0,.6);
-  background:radial-gradient(90% 70% at 50% 30%,rgba(255,227,161,.22),rgba(255,248,230,.05));animation:breathe 3s ease-in-out infinite}
-@keyframes breathe{0%,100%{box-shadow:0 0 30px rgba(242,194,0,.25)}50%{box-shadow:0 0 60px rgba(242,194,0,.55)}}
-.seal{width:150px;height:150px;border-radius:50%;border:5px solid var(--red);color:var(--red);background:var(--cream);
-  display:grid;place-items:center;font-family:var(--serif);font-weight:900;font-size:40px;line-height:1.1;transform:rotate(-8deg);
-  box-shadow:0 0 0 6px rgba(255,246,226,.25)}
+.pass{text-align:center;align-items:center;gap:12px;border-color:rgba(255,227,161,.45);
+  background:radial-gradient(90% 70% at 50% 30%,rgba(255,227,161,.22),rgba(255,248,230,.05));position:relative}
+.pass::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;box-shadow:0 0 50px rgba(255,214,130,.38);animation:breathe 3s ease-in-out infinite}
+.is-stamped::after{display:none}
+@keyframes breathe{0%,100%{opacity:.35}50%{opacity:1}}
+.seal{width:min(270px,78vw);height:auto;aspect-ratio:200/182;display:block;margin:0 auto;overflow:visible}
+.seal .st{filter:drop-shadow(0 0 6px rgba(255,214,130,.8))}
+.seal .tw{animation:tw 2.4s ease-in-out infinite}
+.seal .d1{animation-delay:.5s}.seal .d2{animation-delay:1s}.seal .d3{animation-delay:1.6s}
+@keyframes tw{0%,100%{opacity:.2}50%{opacity:1}}
+.seal .breath{animation:doorBreath 4s ease-in-out infinite}
+@keyframes doorBreath{0%,100%{opacity:.55}50%{opacity:1}}
 .pass .station{font-size:26px;font-weight:700;color:var(--cream)}
-.clock{font-size:42px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--glow);letter-spacing:.04em}
+.clock{font-variant-numeric:tabular-nums;color:var(--glow)}
 .date{font-size:19px;color:var(--muted)}
-.show{font-size:22px;font-weight:700;color:var(--cream);background:var(--red);border-radius:12px;padding:10px 16px}
+.show{font-family:var(--serif);font-size:26px;font-weight:900;line-height:1.45;color:var(--glow);text-shadow:0 0 18px var(--halo);text-wrap:balance}
 .demo{font-size:16px;color:var(--muted);text-align:center;border:1px dashed var(--edge);border-radius:12px;padding:10px 12px}
 .demo a{color:var(--glow)}
-@media (prefers-reduced-motion:reduce){.pass{animation:none}}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
+.sound{position:fixed;z-index:6;top:calc(10px + env(safe-area-inset-top,0px));right:max(12px,env(safe-area-inset-right,0px));
+  font-size:15px;color:var(--glow);background:rgba(8,17,41,.6);border:1px solid var(--edge);border-radius:999px;padding:6px 14px}
+.pass .seal{animation:stampIn .7s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes stampIn{0%{transform:scale(1.6);opacity:0}60%{opacity:1}100%{transform:scale(1);opacity:1}}
+.pass .show{animation:rise .6s .3s ease-out both}
+@keyframes rise{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+.again{margin-top:4px}
+.fail-card{animation:wobble .6s ease-in-out}
+@keyframes wobble{0%,100%{transform:none}20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+.score{animation:rise .5s .2s ease-out both}
+.home{display:block;margin:0 auto;background:none;color:var(--glow);font-size:18px;text-decoration:underline;text-underline-offset:4px;padding:10px}
+.hub{gap:14px}
+.hubhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.hubname{font-family:var(--serif);font-weight:900;font-size:24px;color:var(--cream)}
+.chip{font-size:16px;padding:4px 12px;border-radius:999px;border:1px solid var(--edge);color:var(--muted)}
+.chip.ok{color:var(--glow);background:var(--fill);border-color:var(--line)}
+.chip.done{color:var(--ink);background:var(--btnbg);border:0;padding:5px 13px}
+.hold{position:relative;overflow:hidden;width:100%;min-height:64px;border-radius:14px;font-size:20px;font-weight:700;color:var(--cream);
+  background:rgba(255,255,255,.06);border:2px dashed var(--edge);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
+.hold small{display:block;font-size:15px;font-weight:500;color:var(--muted)}
+.hold::before{content:"";position:absolute;inset:0;width:0;background:rgba(255,227,161,.3);z-index:-1;transition:width 0s}
+.hold.holding::before{width:100%;transition:width 2s linear}
+.hold{z-index:0}
+.stamped{font-size:20px;font-weight:700;color:var(--glow);border:1.5px solid var(--line);border-radius:999px;padding:8px 20px;box-shadow:0 0 16px rgba(255,214,130,.3)}
+.is-stamped{animation:none;border-color:var(--edge)}
+@media (prefers-reduced-motion:reduce){.seal .tw,.seal .breath,.pass::after,.pass .seal,.pass .show,.fail-card,.score{animation:none}}
 </style>
 </head><body>
 
 <div id="sky"></div>
 <canvas id="stars"></canvas>
 <main id="app"></main>
+<canvas id="fx"></canvas>
+<button class="sound" id="sound" onclick="toggleSound()">音效：開</button>
 
 <script>
-/* ===== 題庫由試算表讀入（Code.gs 的 getBank） ===== */
-// 題庫來源：工作簿的 Apps Script 網址（只讀題目）
+/* VARIANT START：正式版從工作簿讀題庫；試玩版會把這一段換成內建題目 */
 const API = "https://script.google.com/macros/s/AKfycbwGrjZeFRIdVthR79WIJO3cyGTrELWnuX21L4UoegMPHL5oHjcoRtwMpl8caAAX0dJTPA/exec";
-const STATION = (new URLSearchParams(location.search).get("q") || "").toLowerCase();
-let BANK_ERR = "";
-let PER_ROUND = 3;
+function currentStation(){return (new URLSearchParams(location.search).get("q")||"").toLowerCase()}
+function goto(s){location.href = s ? "?q="+s : location.pathname}
+function getBank(s){return fetch(API+"?api=1&q="+encodeURIComponent(s)).then(r=>r.json())}
+/* VARIANT END */
+
+const STATIONS = ["video","exhibit"];
 const LETTERS = ["A","B","C","D"];
+let STATION="", PER_ROUND = 3;
 
 /* ===== 狀態 ===== */
 let key = null, bank = null, round = [], idx = 0, answers = [], picked = null, clockTimer = null;
@@ -109,17 +160,36 @@ function drawRound(){
 }
 function store(k,v){try{v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}
 function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function hhmm(iso){const t=new Date(iso);return `${t.getHours()}:${String(t.getMinutes()).padStart(2,"0")}`}
 const $app = document.getElementById("app");
 const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const brand = `<div class="brand"><b>天鎮堂 33 週年</b>・光影回家</div>`;
+const homeLink = `<button class="home" onclick="goto('')">回到我的闖關</button>`;
 
 function render(html){clearInterval(clockTimer);$app.innerHTML=brand+html;window.scrollTo(0,0)}
 
-/* ===== 畫面 ===== */
+/* ===== 我的闖關（兩關的進度與入口） ===== */
+function showHub(){
+  render(`<h1>我的闖關</h1><div class="card"><p class="lead">讀取中，請稍候…</p></div>`);
+  Promise.all(STATIONS.map(s=>getBank(s).catch(()=>null))).then(banks=>{
+    const rows=STATIONS.map((s,i)=>{
+      const name=banks[i]&&banks[i].name||"闖關問答";
+      const pass=load("pass-"+s), stamp=load("stamp-"+s);
+      const chip= stamp?`<span class="chip done">已蓋章</span>`: pass?`<span class="chip ok">已過關，待蓋章</span>`:`<span class="chip">還沒過關</span>`;
+      const btn = pass?`<button class="btn${stamp?" ghost":""}" onclick="goto('${s}')">${stamp?"看過關畫面":"出示過關畫面"}</button>`
+                      :`<button class="btn" onclick="goto('${s}')">去答題</button>`;
+      return `<div class="card hub"><div class="hubhead"><span class="hubname">${esc(name)}</span>${chip}</div>${btn}</div>`}).join("");
+    render(`<h1>我的闖關</h1>${rows}<p class="note">過關後把畫面給關主看，關主確認後就會蓋章。</p>`);
+  });
+}
+
+/* ===== 關卡畫面 ===== */
+/* 關卡名在「・」處換行，避免標題從字中間斷開 */
+function titleParts(n){return esc(n).split("・").map((t,i,a)=>`<span class="part">${t}${i<a.length-1?"・":""}</span>`).join("")}
 function showIntro(){
   if(load("pass-"+key)) return showPass(load("pass-"+key));
-  render(`<h1>${esc(bank.name)}</h1>
-  <div class="card">
+  render(`<h1>${titleParts(bank.name)}</h1>
+  <div class="card intro">
     <p class="lead">${esc(bank.intro)}</p>
     <ol class="steps">
       <li><span class="n">1</span><span>共 ${PER_ROUND} 題，點選答案後按「確定」。</span></li>
@@ -127,10 +197,11 @@ function showIntro(){
       <li><span class="n">3</span><span>把過關畫面給關主看，就能蓋章。</span></li>
     </ol>
     <button class="btn" onclick="startNew()">開始答題</button>
-  </div>`);
+  </div>${homeLink}`);
 }
 function startNew(){round=drawRound();startRound()}
-function startRound(){idx=0;answers=[];showQuestion()}
+function startRound(){idx=0;answers=[];sfx.next();showQuestion()}
+function retryWrong(){round=round.filter((r,i)=>answers[i]!==r.answer);startRound()}
 
 function showQuestion(){
   const item=round[idx];picked=null;
@@ -141,10 +212,10 @@ function showQuestion(){
     <p class="qtext">${esc(item.q)}</p>
     <div class="opts">${item.opts.map((o,i)=>`<button class="opt" id="opt${i}" aria-pressed="false" onclick="pick(${i})"><span class="ltr">${LETTERS[i]}</span><span>${esc(o)}</span></button>`).join("")}</div>
     <button class="btn" id="confirm" disabled onclick="confirmAns()">確定</button>
-  </div>`);
+  </div>${homeLink}`);
 }
 function pick(i){
-  picked=i;
+  picked=i;sfx.tap();
   document.querySelectorAll(".opt").forEach((b,j)=>b.setAttribute("aria-pressed",j===i?"true":"false"));
   const c=document.getElementById("confirm");c.disabled=false;
   c.textContent= idx<round.length-1 ? "確定，下一題" : "確定，看結果";
@@ -153,64 +224,179 @@ function confirmAns(){
   if(picked===null)return;
   answers.push(round[idx].opts[picked]);
   idx++;
-  if(idx<round.length) showQuestion(); else showResult();
+  if(idx<round.length){sfx.next();showQuestion()} else showResult();
 }
 
 function showResult(){
   const right=answers.filter((a,i)=>a===round[i].answer).length;
   if(right===round.length){
-    const t=new Date().toISOString();store("pass-"+key,t);return showPass(t);
+    let t=load("pass-"+key);
+    if(!t){t=new Date().toISOString();store("pass-"+key,t)}   // 再玩一次也保留第一次的過關時間與蓋章紀錄
+    return showPass(t,true);
   }
-  render(`<h2>差一點點！</h2>
-  <div class="card">
+  sfx.fail();fx.fail();
+  render(`<h2>差一點點，再試一次吧！</h2>
+  <div class="card fail-card">
     <div class="score">${right}<span> ／ ${round.length} 題答對</span></div>
     <ul class="result-list">${round.map((r,i)=>{const ok=answers[i]===r.answer;
       return `<li><span class="mark ${ok?"ok":"no"}">${ok?"○":"✕"}</span><span>${esc(r.q)}</span></li>`}).join("")}</ul>
-    <p class="note">${round.length} 題全部答對才能過關，請選一種方式再試一次：</p>
+    <p class="note">請選一種方式再試一次：</p>
     <div class="choices">
-      <button class="btn" onclick="startRound()">本輪重來<small>同樣這 ${round.length} 題，再答一次</small></button>
-      <button class="btn ghost" onclick="startNew()">全新挑戰<small>換 ${round.length} 題新的題目</small></button>
+      <button class="btn" onclick="retryWrong()">本輪重來<small>只重答答錯的 ${round.length-right} 題</small></button>
+      <button class="btn ghost" onclick="startNew()">全新挑戰<small>換 ${PER_ROUND} 題新的題目</small></button>
     </div>
-  </div>`);
+  </div>${homeLink}`);
 }
 
-function showPass(iso){
-  const t=new Date(iso);
-  const done=`${t.getHours()}:${String(t.getMinutes()).padStart(2,"0")}`;
-  render(`<div class="card pass">
-    <div class="seal">闖關<br>成功</div>
+function showPass(iso,fresh){
+  const stamp=load("stamp-"+key);
+  const action= stamp
+    ? `<div class="stamped">${hhmm(stamp)} 已蓋章</div>`
+    : `<button class="hold" id="hold">關主確認蓋章<small>（請關主長按 2 秒）</small></button>`;
+  render(`<div class="card pass${stamp?" is-stamped":""}">
     <div class="station">${esc(bank.name)}</div>
-    <div class="clock" id="clock"></div>
-    <div class="date">現在時間（${done} 過關）</div>
-    <div class="show">請把這個畫面給關主看</div>
+    ${sealSVG(!!stamp)}
+    ${stamp?"":`<div class="show">恭喜過關！<br>請把這個畫面給關主看</div>`}
+    <div class="date">${hhmm(iso)} 過關・現在 <span class="clock" id="clock"></span></div>
+    ${action}
   </div>
-  <p class="note">時間會一直跳動，關主可以確認是即時畫面。</p>`);
+  <button class="btn ghost again" onclick="startNew()">再玩一次<small>換一組新題目，不影響過關紀錄</small></button>
+  ${homeLink}`);
+  if(fresh&&!stamp){sfx.win();setTimeout(()=>fx.win(document.querySelector('.seal')),380)}
   const tick=()=>{const n=new Date();const el=document.getElementById("clock");
     if(el)el.textContent=[n.getHours(),n.getMinutes(),n.getSeconds()].map(x=>String(x).padStart(2,"0")).join(":")};
   tick();clockTimer=setInterval(tick,1000);
+  const h=document.getElementById("hold");
+  if(h){let timer=null;
+    const start=e=>{e.preventDefault();h.classList.add("holding");timer=setTimeout(()=>{
+      store("stamp-"+key,new Date().toISOString());sfx.stamp();fx.small();showPass(iso)},2000)};
+    const stop=()=>{h.classList.remove("holding");clearTimeout(timer)};
+    h.addEventListener("pointerdown",start);["pointerup","pointerleave","pointercancel"].forEach(ev=>h.addEventListener(ev,stop));
+    h.addEventListener("contextmenu",e=>e.preventDefault());}
 }
 
-function showMsg(t){render(`<h1>闖關問答</h1><div class="card"><p class="lead">${esc(t)}</p></div>`)}
+/* 光門印章（取自九宮格簡報封面的光門與號碼圈配色） */
+function sealSVG(stamped){
+  const txt = stamped
+    ? `<text x="100" y="120" text-anchor="middle" class="st" font-size="26" letter-spacing="2">已蓋章</text>
+       <path d="M86 140l10 9 20-18" fill="none" stroke="#FFE3A1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".9"/>`
+    : `<text x="100" y="108" text-anchor="middle" class="st" font-size="28" letter-spacing="5">闖關</text>
+       <text x="100" y="144" text-anchor="middle" class="st" font-size="28" letter-spacing="5">成功</text>`;
+  return `<svg class="seal" viewBox="0 14 200 182" role="img" aria-label="${stamped?"已蓋章":"闖關成功"}">
+  <defs>
+    <linearGradient id="doorWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF0D2" stop-opacity=".16"/><stop offset="1" stop-color="#FFF0D2" stop-opacity=".05"/></linearGradient>
+    <radialGradient id="doorLight" cx="50%" cy="85%" r="75%"><stop offset="0" stop-color="#FFE7A6" stop-opacity=".42"/><stop offset=".6" stop-color="#FFD36B" stop-opacity=".12"/><stop offset="1" stop-color="#FFD36B" stop-opacity="0"/></radialGradient>
+    <radialGradient id="doorSpill" cx="50%" cy="0%" r="50%"><stop offset="0" stop-color="#FFECBE" stop-opacity=".45"/><stop offset="1" stop-color="#FFD682" stop-opacity="0"/></radialGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.2" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <path d="M41.5 184V81.1A57.1 57.1 0 0 1 98.6 24H101.4A57.1 57.1 0 0 1 158.5 81.1V184" fill="url(#doorWall)" stroke="rgba(255,236,196,.25)" stroke-width="1.2"/>
+  <path class="breath" d="M52 184V81.1a48 48 0 0 1 96 0V184" fill="url(#doorLight)"/>
+  <path d="M52 184V81.1a48 48 0 0 1 96 0V184" fill="none" stroke="rgba(255,227,161,.85)" stroke-width="1.5" filter="url(#soft)"/>
+  <ellipse cx="100" cy="186" rx="90" ry="10" fill="url(#doorSpill)"/>
+  <line x1="22" y1="184" x2="178" y2="184" stroke="rgba(255,227,161,.55)" stroke-width="1"/>
+  <g fill="#FFE3A1" style="font-family:var(--serif);font-weight:700">${txt}</g>
+  <g fill="#FFE3A1">
+    <circle class="tw" cx="72" cy="70" r="1.4"/><circle class="tw d1" cx="128" cy="74" r="1.1"/>
+    <circle class="tw d2" cx="118" cy="172" r="1.2"/><circle class="tw d3" cx="78" cy="164" r="1"/>
+    <circle class="tw d1" cx="24" cy="96" r="1.3"/><circle class="tw d3" cx="178" cy="120" r="1.1"/>
+    <circle class="tw d2" cx="30" cy="150" r=".9"/><circle class="tw" cx="170" cy="64" r="1"/>
+  </g>
+</svg>`;
+}
+
+function showMsg(t){render(`<h1>闖關問答</h1><div class="card"><p class="lead">${esc(t)}</p></div>${homeLink}`)}
 function boot(){
-  if(!STATION) return showMsg("這個 QR Code 沒有對應的關卡，請洽工作人員。");
+  STATION=currentStation();
+  if(!STATION) return showHub();
+  if(STATIONS.indexOf(STATION)<0) return showMsg("這個 QR Code 沒有對應的關卡，請洽工作人員。");
   key=STATION;
   render(`<h1>闖關問答</h1><div class="card"><p class="lead">題目載入中，請稍候…</p></div>`);
-  fetch(API+"?api=1&q="+encodeURIComponent(STATION))
-    .then(r=>r.json())
-    .then(data=>{
-      if(data.error) return showMsg("這個 QR Code 沒有對應的關卡，請洽工作人員。");
+  getBank(STATION).then(data=>{
+      if(!data||data.error) return showMsg("這個 QR Code 沒有對應的關卡，請洽工作人員。");
       bank=data;PER_ROUND=data.perRound||3;
       if(!bank.qs || bank.qs.length<PER_ROUND) return showMsg("題目還沒準備好，請洽工作人員。");
       showIntro();})
     .catch(()=>showMsg("網路不穩，請重新整理頁面再試一次。"));
 }
-boot();
+
+/* ===== 音效（手機要先點一下才會出聲；iPhone 靜音模式下聽不到） ===== */
+let muted=false;try{muted=localStorage.getItem("muted")==="1"}catch(e){}
+function paintSound(){document.getElementById("sound").textContent=muted?"音效：關":"音效：開"}
+function toggleSound(){muted=!muted;try{localStorage.setItem("muted",muted?"1":"0")}catch(e){}paintSound();if(!muted)sfx.tap()}
+paintSound();
+const sfx=(function(){
+  let ac=null;
+  function ctx(){if(!ac){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;ac=new C()}if(ac.state==="suspended")ac.resume();return ac}
+  function bell(f,t0,dur,vol,type){const a=ctx();if(!a||muted)return;const t=a.currentTime+t0;
+    const o=a.createOscillator(),g=a.createGain();o.type=type||"sine";o.frequency.value=f;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+    o.connect(g).connect(a.destination);o.start(t);o.stop(t+dur+.05)}
+  function chime(f,t0,dur,vol){bell(f,t0,dur,vol);bell(f*2,t0,dur*.6,vol*.25);bell(f*3.01,t0,dur*.35,vol*.08)}
+  return{
+    tap(){chime(1318.5,0,.35,.12)},
+    next(){chime(987.8,0,.4,.11);chime(1318.5,.09,.5,.11)},
+    win(){[523.3,659.3,784,1046.5,1318.5,1568].forEach((f,i)=>chime(f,i*.09,1.1,.13));
+      for(let i=0;i<14;i++)bell(2000+Math.random()*2600,.6+i*.07,.35,.035)},
+    fail(){chime(784,0,.6,.1);chime(659.3,.22,.9,.09)},
+    stamp(){chime(659.3,0,.5,.12);chime(987.8,.12,.9,.12);chime(1318.5,.24,1.1,.1)}
+  };
+})();
+
+/* ===== 特效：過關星光炸開、沒過的溫柔光點（預先畫好光點圖，手機也順） ===== */
+const fx=(function(){
+  const c=document.getElementById("fx"),x=c.getContext("2d");let P=[],run=false;
+  const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function size(){const d=Math.min(2,devicePixelRatio||1);c.width=innerWidth*d;c.height=innerHeight*d;x.setTransform(d,0,0,d,0,0)}
+  addEventListener("resize",size);size();
+  const cache={};
+  function sprite(kind,col){const k=kind+col;if(cache[k])return cache[k];
+    const S=64,o=document.createElement("canvas");o.width=o.height=S;const g=o.getContext("2d"),m=S/2;
+    const halo=g.createRadialGradient(m,m,0,m,m,m);halo.addColorStop(0,"rgba(255,226,160,.45)");halo.addColorStop(.25,"rgba(255,214,130,.12)");halo.addColorStop(1,"rgba(255,214,130,0)");
+    g.fillStyle=halo;g.fillRect(0,0,S,S);g.fillStyle=col;
+    if(kind==="spark"){const r=m*.85,w=m*.07;g.beginPath();g.moveTo(m,m-r);g.quadraticCurveTo(m+w,m-w,m+r,m);g.quadraticCurveTo(m+w,m+w,m,m+r);g.quadraticCurveTo(m-w,m+w,m-r,m);g.quadraticCurveTo(m-w,m-w,m,m-r);g.fill()}
+    else{g.beginPath();g.arc(m,m,m*.18,0,6.283);g.fill()}
+    return cache[k]=o}
+  function loop(){x.clearRect(0,0,innerWidth,innerHeight);
+    P=P.filter(p=>p.life>0);
+    for(const p of P){p.life--;p.age=(p.age||0)+1;p.vx*=p.drag;p.vy=p.vy*p.drag+p.g;p.x+=p.vx;p.y+=p.vy;
+      if(p.wob)p.x+=Math.sin(p.age/p.wob+p.ph)*.35;
+      let al=Math.min(1,p.life/35)*p.a;if(p.fadeIn)al*=Math.min(1,p.age/p.fadeIn);if(p.tw)al*=.6+.4*Math.sin(p.age/4+p.ph);
+      x.globalAlpha=al>0?al:0;const sz=p.s*4;x.drawImage(p.img,p.x-sz/2,p.y-sz/2,sz,sz)}
+    x.globalAlpha=1;
+    if(P.length)requestAnimationFrame(loop);else{run=false;x.clearRect(0,0,innerWidth,innerHeight)}}
+  function go(){if(!run){run=true;requestAnimationFrame(loop)}}
+  function add(kind,col,o){P.push(Object.assign({img:sprite(kind,col),vx:0,vy:0,g:0,drag:1,a:1,ph:Math.random()*6,tw:false},o))}
+  const GOLD=["#FFE3A1","#FFF6E2","#FFD36B","#FFECBE"];
+  return{
+    /* 過關：細光點從光門外框往外散開，再一閃一閃飄落；上方同時灑下星塵（定案 F2） */
+    win(seal){if(still||!seal)return;const r=seal.getBoundingClientRect(),k=r.width/200;
+      const pt=(px,py)=>({x:r.left+px*k,y:r.top+(py-14)*k});
+      function edge(t,side){const L=102.9,d=t*(L+Math.PI*24);let px,py,nx,ny;
+        if(d<L){px=52;py=184-d;nx=-1;ny=0}else{const a=Math.PI-(d-L)/48;nx=Math.cos(a);ny=-Math.sin(a);px=100+48*nx;py=81.1+48*ny}
+        if(side<0){px=200-px;nx=-nx}return{px:px+nx*8,py:py+ny*8,nx,ny}}
+      for(let i=0;i<80;i++){const e=edge(Math.pow(Math.random(),.8),i%2?1:-1),p=pt(e.px,e.py);
+        const sp=(Math.random()-.5)*1.1,c=Math.cos(sp),sn=Math.sin(sp),v=1.5+Math.random()*5;
+        add(Math.random()<.5?"spark":"dot",GOLD[i%4],{x:p.x,y:p.y,vx:(e.nx*c-e.ny*sn)*v,vy:(e.nx*sn+e.ny*c)*v,g:.016,drag:.95,
+          s:1.2+Math.random()*2.2,life:150+Math.random()*110,wob:22+Math.random()*20,tw:true,fadeIn:6})}
+      for(let i=0;i<30;i++)setTimeout(()=>{add(Math.random()<.5?"spark":"dot",GOLD[i%4],{x:innerWidth*Math.random(),y:-10-Math.random()*30,vy:.7+Math.random(),
+          s:1.2+Math.random()*2.2,life:180+Math.random()*100,wob:22+Math.random()*20,tw:true,fadeIn:15});go()},300+i*70);
+      go()},
+    fail(){if(still)return;const W=innerWidth,H=innerHeight;
+      for(let i=0;i<22;i++)add("dot",Math.random()<.5?"#C9D6F2":"#FFE3A1",{x:Math.random()*W,y:H*(.55+Math.random()*.45),
+        vy:-(.6+Math.random()*1.1),s:3+Math.random()*3,a:.8,life:120+Math.random()*80});
+      go()},
+    small(){if(still)return;const W=innerWidth,H=innerHeight;
+      for(let i=0;i<30;i++){const ang=Math.random()*6.283,sp=2+Math.random()*5;
+        add("spark",GOLD[i%4],{x:W/2,y:H*.35,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp,g:.04,drag:.96,s:3+Math.random()*4,life:60+Math.random()*40})}
+      go()}
+  };
+})();
 
 /* ===== 星空 ===== */
 (function(){
   const c=document.getElementById("stars"),x=c.getContext("2d");let S=[];
   const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  function size(){const d=devicePixelRatio||1;c.width=innerWidth*d;c.height=innerHeight*d;x.setTransform(d,0,0,d,0,0);
+  function size(){const d=Math.min(2,devicePixelRatio||1);c.width=innerWidth*d;c.height=innerHeight*d;x.setTransform(d,0,0,d,0,0);
     S=Array.from({length:Math.round(innerWidth*innerHeight/5000)},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight*.85,
       r:Math.random()*1.3+.3,p:Math.random()*6.28,s:.6+Math.random()*1.4,g:Math.random()<.12}))}
   function draw(t){x.clearRect(0,0,innerWidth,innerHeight);
@@ -219,5 +405,6 @@ boot();
     if(!still)requestAnimationFrame(draw)}
   addEventListener("resize",size);size();requestAnimationFrame(draw);
 })();
+boot();
 </script>
 </body></html>
