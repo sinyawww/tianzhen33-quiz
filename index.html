@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>闖關問答｜天鎮堂 33 週年</title>
+<title>闖關問答｜天鎮 33・桃源光影</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap">
 <style>
-/* 版面：單欄手機畫面，深夜藍星空底，一張暖光卡片承載每一步；刻意只做深色（光影回家燈火風格） */
+/* 版面：單欄手機畫面，深夜藍星空底，一張暖光卡片承載每一步；刻意只做深色（桃源光影新配色） */
 :root{
   --night:#0F1A55;
   --night2:#17236B;
@@ -172,7 +172,9 @@ function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function hhmm(iso){const t=new Date(iso);return `${t.getHours()}:${String(t.getMinutes()).padStart(2,"0")}`}
 const $app = document.getElementById("app");
 const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const brand = `<div class="brand"><b>天鎮堂 33 週年</b>・光影回家</div>`;
+/* 活動名稱集中在這裡：之後改名只改這兩個字串（網頁標題 <title> 也一起改） */
+const EVENT_SHORT = "天鎮 33", EVENT_THEME = "桃源光影";
+const brand = `<div class="brand"><b>${EVENT_SHORT}</b>・${EVENT_THEME}</div>`;
 const homeLink = `<button class="home" onclick="goto('')">回到我的闖關</button>`;
 
 function render(html){clearInterval(clockTimer);screen="";$app.innerHTML=brand+html;window.scrollTo(0,0)}
