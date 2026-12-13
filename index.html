@@ -154,8 +154,8 @@ let STATION="", PER_ROUND = 3;
 /* ===== 狀態 ===== */
 /* 題庫快取：第一次讀到就存在手機上，之後先用快取立刻顯示，再在背景更新（工作簿改題目一樣會生效） */
 const FALLBACK = {
-  video:  {name:"關卡三・成果影片問答", intro:"請先看完現場播放的成果影片，再開始答題。"},
-  exhibit:{name:"關卡四・成果展板問答", intro:"請先看完成果展板，再開始答題。"}
+  video:  {name:"關卡二・成果影片問答", intro:"請先看完現場播放的成果影片，再開始答題。"},
+  exhibit:{name:"關卡五・成果展板問答", intro:"請先看完成果展板，再開始答題。"}
 };
 let ready = false, screen = "";
 function cachedBank(s){try{return JSON.parse(localStorage.getItem("bank-"+s))}catch(e){return null}}
