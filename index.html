@@ -8,7 +8,7 @@
 /* 正式網址：活動前顯示「即將開放」；開放時用 tools/build.py official 換成問答本體 */
 html,body{margin:0;height:100%}
 body{display:flex;align-items:center;justify-content:center;text-align:center;color:#FFF1F4;
-  background:linear-gradient(180deg,#080C26 0%,#0F1A55 45%,#2563C4 78%,#7DBBEE 92%,#FEC1CF 100%);background-attachment:fixed;
+  background:linear-gradient(180deg,#080C26 0%,#090F2F 10%,#0A1138 20%,#0C1342 30%,#0E174E 40%,#101E5F 50%,#132E7D 60%,#143487 62.9%,#153C92 65.7%,#17449E 68.6%,#1A4CA9 71.4%,#1E56B5 74.3%,#2360C1 77.1%,#2C6CCC 80%,#3B7ED8 82.9%,#4E92E2 85.7%,#64A6EA 88.6%,#79B8EE 91.4%,#9AC2EA 94.3%,#CEC3DD 97.1%,#FEC1CF 100%);background-attachment:fixed;
   font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;-webkit-font-smoothing:antialiased}
 .b{padding:24px}
 .k{font-size:16px;letter-spacing:.2em;color:#FEC1CF;opacity:.85}
@@ -17,6 +17,7 @@ h1{font:900 38px/1.3 "Noto Serif TC",serif;margin:.4em 0 .5em;text-shadow:0 0 24
 p{font-size:20px;line-height:1.8;opacity:.85;margin:0}
 a.go{display:inline-block;margin-top:40px;padding:8px 18px;border:1px solid rgba(254,193,207,.45);border-radius:999px;
   color:#FEC1CF;font-size:14px;letter-spacing:.15em;text-decoration:none}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.1;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27180%27 height=%27180%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%27.9%27 numOctaves=%272%27 stitchTiles=%27stitch%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E")} /* 細顆粒：打散漸層色帶 */
 </style></head>
 <body><div class="b">
 <div class="k"><b>天鎮 33</b>・桃源光影</div>
